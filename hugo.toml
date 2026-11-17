@@ -10,7 +10,7 @@ disableKinds = ["taxonomy", "term"]
   author = "Jonathan Julián Huerta y Munive"
   # Cloudflare Web Analytics token (dashboard → Web Analytics → jjhym.com.mx → JS snippet).
   # The script is added only to the published site (hugo.IsProduction), never to `hugo server`.
-  cloudflareAnalyticsToken = ""
+  cloudflareAnalyticsToken = "f5ddb20a93204dd884a2f2b23ecb919a"
 
 [markup.goldmark.renderer]
   # Markdown only; raw HTML in content files is not rendered.
