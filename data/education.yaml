@@ -1,0 +1,37 @@
+# Education, most recent first. Shown on About (unfoldable table) and in the PDF CV.
+# `details`: extra labelled rows (Markdown allowed in `text`).
+- start: 26/09/2016
+  end: 28/05/2021
+  title: PhD with integrated MSc in Computer Science
+  org: University of Sheffield
+  org_url: https://www.sheffield.ac.uk/dcs
+  country: UK
+  details:
+    - label: PhD thesis topic
+      text: "Algebraic Verification of Hybrid Systems in Isabelle/HOL ([link](https://etheses.whiterose.ac.uk/28886/))"
+    - label: Supervisor | Examiners
+      text: Prof. Georg Struth | Prof. Ana Cavalcanti and Lect. Andrei Popescu
+
+- start: 01/08/2011
+  end: 28/04/2016
+  title: BSc Mathematics
+  org: BUAP
+  org_url: https://www.fcfm.buap.mx/
+  country: MX
+  details:
+    - label: Thesis
+      text: "Studying the Foundations of Mathematics comparing some of its Axiomatizations ([link](https://www.fcfm.buap.mx/assets/docs/docencia/tesis/matematicas/JonathanJulianHuertaYMunive.pdf))"
+
+- start: 01/08/2010
+  end: 30/06/2012
+  title: BSc Physics and Industrial Engineering
+  org: ITESM
+  org_url: https://tec.mx/en/puebla-campus
+  country: MX
+
+- start: 01/08/2007
+  end: 30/04/2010
+  title: International Baccalaureate (IB)
+  org: ITESM
+  org_url: https://tec.mx/es/prepatec/puebla
+  country: MX

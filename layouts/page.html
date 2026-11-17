@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="post-body">
+  <h1>{{ .Title }}</h1>
+  {{- if eq .Section "thoughts" }}
+  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+  {{- with .Params.coverImage }}{{ with $.Resources.Get . }}
+  <img class="cover" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}">
+  {{- end }}{{ end }}
+  {{- end }}
+  {{ .Content }}
+</article>
+{{ end }}

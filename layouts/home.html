@@ -1,0 +1,40 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile }}
+{{- $intro := site.GetPage "/intro" }}
+<section class="hero">
+  <div class="hero-photo">
+    {{- with resources.Get $p.photo }}
+    {{- $img := .Process "fit 900x900 webp q82" }}
+    <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Photo of {{ $p.name }}">
+    {{- end }}
+  </div>
+
+  <div class="hero-text">
+    <div class="profile-links">
+      {{- range $p.links }}
+      <a href="{{ .url }}" title="{{ .label }}" aria-label="{{ .label }}">{{ partial (printf "icons/%s.html" .icon) . }}</a>
+      {{- end }}
+      <a class="cv-link" href="{{ "cv.pdf" | relURL }}" title="Curriculum vitae (PDF)">{{ partial "icons/cv.html" . }}<span>CV</span></a>
+    </div>
+
+    <h1>{{ $p.name }}</h1>
+    <p class="affiliation">
+      {{ $p.position }}<br>
+      {{ $p.department }}, <a href="{{ $p.institution_url }}">{{ $p.institution }}</a><br>
+      {{ $p.city }}<br>
+      <a href="mailto:{{ $p.email }}">{{ $p.email }}</a>
+    </p>
+
+    <div class="lang-switch" role="group" aria-label="Language of the introduction">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="es" aria-pressed="false">Español</button>
+    </div>
+    <div class="intro" lang="en" data-lang-panel="en">{{ ($intro.Resources.Get "en.md").Content }}</div>
+    <div class="intro" lang="es" data-lang-panel="es" hidden>{{ ($intro.Resources.Get "es.md").Content }}</div>
+  </div>
+</section>
+
+{{ partial "disclosure.html" (dict "id" "positions" "title" "Positions" "body" (partial "cv-table.html" hugo.Data.positions)) }}
+{{ partial "disclosure.html" (dict "id" "education" "title" "Education" "body" (partial "cv-table.html" hugo.Data.education)) }}
+{{ partial "disclosure.html" (dict "id" "activities" "title" "Extracurricular and social responsibility activities" "body" (partial "cv-table.html" hugo.Data.activities)) }}
+{{ end }}

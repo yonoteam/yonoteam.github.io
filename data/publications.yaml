@@ -1,0 +1,210 @@
+# Publications (articles, theses, reports). Artefacts and software live in data/artefacts.yaml.
+# Most recent first within each `type`.
+#   type:     thesis | journal | conference | preprint | competition
+#   topic:    an id from data/topics.yaml
+#   venue:    abbreviated venue and year, e.g. "FM 2021"
+#   location: city and country code (leave empty for journals)
+# Links, each shown as a word after the entry (all optional):
+#   doi:      official DOI URL                       -> "DOI"
+#   link:     evidence the paper appeared (no DOI)   -> "link"
+#   slides:   path under static/                     -> "slides"
+#   preprint: version before publication (e.g. arXiv) -> "preprint"
+
+- type: thesis
+  year: 2021
+  topic: cps
+  authors: [Jonathan Julián Huerta y Munive]
+  title: Algebraic Verification of Hybrid Systems in Isabelle/HOL
+  venue: PhD thesis, University of Sheffield, 2021
+  location: Sheffield, UK
+  link: https://etheses.whiterose.ac.uk/28886/
+  slides: /files/slides/2021-viva-algebraic-verification.pdf
+
+# ---------------------------------------------------------------- journal
+- type: journal
+  year: 2024
+  topic: cps
+  authors: [Jonathan Julián Huerta y Munive, Simon Foster, Mario Gleirscher, Georg Struth, Christian Pardillo Laursen, Thomas Hickman]
+  title: "IsaVODEs: Interactive Verification of Cyber-Physical Systems at Scale"
+  venue: JAR 68(21), 2024
+  doi: https://doi.org/10.1007/s10817-024-09709-2
+  preprint: https://arxiv.org/abs/2401.12061
+
+- type: journal
+  year: 2022
+  topic: cps
+  authors: [Jonathan Julián Huerta y Munive, Georg Struth]
+  title: "Predicate Transformer Semantics for Hybrid Systems: Verification Components for Isabelle/HOL"
+  venue: JAR 66(1), 2022
+  doi: https://doi.org/10.1007/s10817-021-09607-x
+  preprint: https://arxiv.org/abs/1909.05618
+
+# ---------------------------------------------------------------- conference
+- type: conference
+  year: 2027
+  topic: other
+  authors: [Asta Halkjær Boserup, Jonathan Julián Huerta y Munive, Anders Schlichtkrull]
+  title: "Formalized Completeness of Peter B. Andrews' Higher-Order Logic in Isabelle/HOL"
+  venue: CPP 2027 (accepted)
+  location: Mexico City, MX
+  link: https://popl27.sigplan.org/home/CPP-2027
+  preprint: /files/preprints/2027-cpp-q0-completeness-preprint.pdf
+
+- type: conference
+  year: 2026
+  topic: cps
+  authors: [Dustin Bryant, Jonathan Julián Huerta y Munive, Simon Foster]
+  title: Verifying Numerical Methods with Isabelle/HOL
+  venue: SEFM 2026 (accepted)
+  location: Malta, MT
+  link: https://sefm-conference.github.io/2026/
+  preprint: https://arxiv.org/abs/2511.20550
+
+- type: conference
+  year: 2026
+  topic: automation
+  authors: [Jonathan Julián Huerta y Munive]
+  title: A Project Report on Proof Data Extraction, Interaction, and Evaluation in Isabelle
+  venue: CICM 2026
+  location: Ljubljana, SI
+  doi: https://doi.org/10.1007/978-3-032-38214-6_10
+  slides: /files/slides/2026-cicm-proof-data.pdf
+  preprint: /files/preprints/2026-cicm-proof-data-long.pdf
+
+- type: conference
+  year: 2026
+  topic: automation
+  authors: [Chengsong Tan, Alastair F. Donaldson, John Wickerson, Jonathan Julián Huerta y Munive]
+  title: Automated Sketching and Repairing of Large Mechanised Proofs
+  venue: AIPV 2026
+  location: Tokyo, JP
+  link: https://aipvconf.org/
+  preprint: /files/preprints/2026-aipv-sketching-repairing-preprint.pdf
+
+- type: conference
+  year: 2025
+  topic: automation
+  authors: [Chengsong Tan, Alastair F. Donaldson, Jonathan Julián Huerta y Munive, John Wickerson]
+  title: "The Burden of Proof: Automated Tooling for Rapid Iteration on Large Mechanised Proofs"
+  venue: FormaliSE 2025
+  location: Ottawa, CA
+  doi: https://doi.org/10.1109/FormaliSE66629.2025.00010
+
+- type: conference
+  year: 2024
+  topic: rm
+  authors: [Leonardo Lima, Jonathan Julián Huerta y Munive, Dmitriy Traytel]
+  title: "WhyMon: A Runtime Monitoring Tool with Explanations as Verdicts"
+  venue: ATVA 2024
+  location: Kyoto, JP
+  doi: https://doi.org/10.1007/978-3-031-78750-8_4
+
+- type: conference
+  year: 2024
+  topic: rm
+  authors: [Leonardo Lima, Jonathan Julián Huerta y Munive, Dmitriy Traytel]
+  title: Explainable Online Monitoring of Metric First-Order Temporal Logic
+  venue: TACAS 2024
+  location: Luxembourg, LU
+  doi: https://doi.org/10.1007/978-3-031-57246-3_16
+
+- type: conference
+  year: 2022
+  topic: rm
+  authors: [David Basin, Thibault Dardinier, Nico Hauser, Lukas Heimes, Jonathan Julián Huerta y Munive, Nicolas Kaletsch, Srđan Krstić, Emanuele Marsicano, Martin Raszyk, Joshua Schneider, Dawit Legesse Tirore, Dmitriy Traytel, Sheila Zingg]
+  title: "VeriMon: A Formally Verified Monitoring Tool"
+  venue: ICTAC 2022
+  location: Tbilisi, GE
+  doi: https://doi.org/10.1007/978-3-031-17715-6_1
+
+- type: conference
+  year: 2022
+  topic: rm
+  authors: [Jonathan Julián Huerta y Munive]
+  title: Relaxing Safety for Metric First-Order Temporal Logic via Dynamic Free Variables
+  venue: RV 2022
+  location: Tbilisi, GE
+  doi: https://doi.org/10.1007/978-3-031-17196-3_3
+  slides: /files/slides/2022-rv-dynamic-free-variables.pdf
+  preprint: https://arxiv.org/abs/2206.08714
+
+- type: conference
+  year: 2021
+  topic: cps
+  authors: [Simon Foster, Jonathan Julián Huerta y Munive, Mario Gleirscher, Georg Struth]
+  title: "Hybrid Systems Verification with Isabelle/HOL: Simpler Syntax, Better Models, Faster Proofs"
+  venue: FM 2021
+  location: Beijing, CN (online)
+  doi: https://doi.org/10.1007/978-3-030-90870-6_20
+  slides: /files/slides/2021-fm-hybrid-systems-isabelle.pdf
+  preprint: https://arxiv.org/abs/2106.05987
+
+- type: conference
+  year: 2020
+  topic: cps
+  authors: [Jonathan Julián Huerta y Munive]
+  title: Affine Systems of ODEs in Isabelle/HOL for Hybrid-Program Verification
+  venue: SEFM 2020
+  location: Amsterdam, NL (online)
+  doi: https://doi.org/10.1007/978-3-030-58768-0_5
+  slides: /files/slides/2020-sefm-affine-odes.pdf
+  preprint: /files/preprints/2020-sefm-affine-odes-preprint.pdf
+
+- type: conference
+  year: 2020
+  topic: cps
+  authors: [Simon Foster, Jonathan Julián Huerta y Munive, Georg Struth]
+  title: Differential Hoare Logics and Refinement Calculi for Hybrid Systems with Isabelle/HOL
+  venue: RAMiCS 2020
+  location: Palaiseau, FR (online)
+  doi: https://doi.org/10.1007/978-3-030-43520-2_11
+  slides: /files/slides/2020-ramics-differential-hoare-refinement.pdf
+  preprint: https://arxiv.org/abs/1910.13554
+
+- type: conference
+  year: 2018
+  topic: cps
+  authors: [Jonathan Julián Huerta y Munive, Georg Struth]
+  title: Verifying Hybrid Systems with Modal Kleene Algebra
+  venue: RAMiCS 2018
+  location: Groningen, NL
+  doi: https://doi.org/10.1007/978-3-030-02149-8_14
+  slides: /files/slides/2018-ramics-hybrid-mka.pdf
+  preprint: /files/preprints/2018-ramics-hybrid-mka-preprint.pdf
+
+# ---------------------------------------------------------------- preprint
+- type: preprint
+  year: 2026
+  topic: automation
+  authors: [Dustin Bryant, Jonathan Julián Huerta y Munive, Cezary Kaliszyk, Josef Urban]
+  title: Munkres' General Topology Autoformalized in Isabelle/HOL
+  venue: arXiv 2026
+  preprint: https://arxiv.org/abs/2604.07455
+
+# ---------------------------------------------------------------- competition
+- type: competition
+  year: 2023
+  topic: cps
+  authors: [Stefan Mitsch, Huanhuan Sheng, Bohua Zhan, Shuling Wang, Simon Foster, Jonathan Julián Huerta y Munive]
+  title: "ARCH-COMP23 Category Report: Hybrid Systems Theorem Proving"
+  venue: ARCH 2023
+  location: online
+  doi: https://doi.org/10.29007/57g4
+
+- type: competition
+  year: 2022
+  topic: cps
+  authors: [Stefan Mitsch, Bohua Zhan, Huanhuan Sheng, Alexander Bentkamp, Xiangyu Jin, Shuling Wang, Simon Foster, Christian Pardillo Laursen, Jonathan Julián Huerta y Munive]
+  title: "ARCH-COMP22 Category Report: Hybrid Systems Theorem Proving"
+  venue: ARCH 2022
+  location: online
+  doi: https://doi.org/10.29007/4lxf
+
+- type: competition
+  year: 2020
+  topic: cps
+  authors: [Stefan Mitsch, Jonathan Julián Huerta y Munive, Xiangyu Jin, Bohua Zhan, Shuling Wang, Naijun Zhan]
+  title: "ARCH-COMP20 Category Report: Hybrid Systems Theorem Proving"
+  venue: ARCH 2020
+  location: online
+  doi: https://doi.org/10.29007/bdq9

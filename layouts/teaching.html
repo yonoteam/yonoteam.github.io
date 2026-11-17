@@ -1,0 +1,75 @@
+{{ define "main" }}
+{{- $t := hugo.Data.teaching }}
+<h1>{{ .Title }}</h1>
+
+<section class="fold" id="supervision">
+  <h2 class="fold-head">
+    <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="supervision-body">
+      <span class="fold-triangle" aria-hidden="true"></span>Supervision
+    </button>
+  </h2>
+  <div class="fold-body" id="supervision-body" hidden>
+    <table class="cv-table">
+      <tbody>
+      {{- range $t.supervision }}
+      {{- $s := . }}
+        <tr>
+          <td class="cv-dates">{{ .start }} – {{ .end }}</td>
+          <td class="cv-main">
+            <span class="cv-title">{{ .who }}</span> ·
+            {{ with $s.what_url }}<a href="{{ . }}">{{ $s.what }}</a>{{ else }}{{ $s.what }}{{ end }} ·
+            {{ with $s.topic_url }}<a href="{{ . }}">{{ $s.topic }}</a>{{ else }}{{ $s.topic }}{{ end }}
+          </td>
+          <td class="cv-org">{{ .place }}</td>
+        </tr>
+      {{- end }}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="fold" id="lectures">
+  <h2 class="fold-head">
+    <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="lectures-body">
+      <span class="fold-triangle" aria-hidden="true"></span>Lectures
+    </button>
+  </h2>
+  <div class="fold-body" id="lectures-body" hidden>
+    <table class="cv-table">
+      <tbody>
+      {{- range $t.courses }}
+      {{- $c := . }}
+        <tr{{ with .id }} id="{{ . }}"{{ end }}>
+          <td class="cv-dates">{{ .start }} – {{ .end }}</td>
+          <td class="cv-main">
+            <span class="cv-title">{{ .title }}</span>
+            {{- with .note }}<p class="cv-outputs">{{ . }}</p>{{ end }}
+            {{- with .materials }}
+            {{- $n := 0 }}{{ range . }}{{ $n = add $n (len .items) }}{{ end }}
+            <div class="fold-inline">
+              <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="files-{{ $c.id }}">
+                <span class="fold-triangle" aria-hidden="true"></span>Slides and exercise sheets ({{ $n }} {{ if eq $n 1 }}file{{ else }}files{{ end }})
+              </button>
+              <div class="materials" id="files-{{ $c.id }}" hidden>
+                {{- range . }}
+                <div class="material-group">
+                  <span class="cv-label">{{ .group }}</span>
+                  <ul>
+                    {{- range .items }}
+                    <li><span class="badge">{{ if eq .kind "slides" }}Slides{{ else }}Exercises{{ end }}</span> <a href="{{ .url | relURL }}">{{ .label }}</a></li>
+                    {{- end }}
+                  </ul>
+                </div>
+                {{- end }}
+              </div>
+            </div>
+            {{- end }}
+          </td>
+          <td class="cv-org">{{ with $c.org_url }}<a href="{{ . }}">{{ $c.org }}</a>{{ else }}{{ $c.org }}{{ end }}, {{ $c.country }}</td>
+        </tr>
+      {{- end }}
+      </tbody>
+    </table>
+  </div>
+</section>
+{{ end }}

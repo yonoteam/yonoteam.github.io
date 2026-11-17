@@ -1,0 +1,35 @@
+# Research topics, in display order. Publications and events refer to these by `id`.
+# `funding` is shown at the bottom of the topic (Markdown allowed; leave empty for none).
+- id: other
+  name: Foundations of theorem proving
+  summary: ""
+  funding: ""
+
+- id: automation
+  name: Automatization of deductive verification
+  summary: >-
+    Machine learning and generative AI for interactive theorem provers: proof-data extraction,
+    REPLs, proof sketching and repair, and autoformalisation in Isabelle/HOL.
+  funding: >-
+    Part of this work was funded by the European Union's Horizon Europe programme through the
+    Marie Skłodowska-Curie Postdoctoral Fellowship *DeepIsaHOL* (grant agreement No 101102608) from 2023 to 2025.
+    Views and opinions expressed are however those of the author(s) only and do not necessarily
+    reflect those of the European Union. The European Union cannot be held responsible for them.
+
+
+- id: rm
+  name: Runtime monitoring
+  summary: >-
+    Formally verified monitoring of metric first-order temporal logic, and monitors that explain
+    their verdicts.
+  funding: ""
+
+
+- id: cps
+  name: Cyber-physical systems verification
+  summary: >-
+    Algebraic and Hoare-style verification of hybrid systems in Isabelle/HOL, from modal Kleene
+    algebra to the IsaVODEs framework.
+  funding: >-
+    My PhD research on this topic was funded by a CONACyT scholarship (No 440404) from 2016 to 2020.
+

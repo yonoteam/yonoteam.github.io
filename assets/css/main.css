@@ -1,0 +1,241 @@
+/* ------------------------------------------------------------------ palette
+   The page is a light blue. Around the photo on About, a soft blue halo fades out
+   into that background. To try another palette, change only these values.        */
+:root {
+  --bg: #dbeaf6;            /* page background                                    */
+  --halo-3: #cfe2f2;        /* halo, outer                                        */
+  --halo-2: #bcd6ec;        /* halo, middle                                       */
+  --halo-1: #a8c7e2;        /* halo, next to the photo                            */
+  --ink: #142231;           /* text: ~14:1 contrast on --bg                       */
+  --muted: #3a4f63;
+  --link: #0b4f86;
+  --rule: #a3bfd8;
+  --rule-soft: rgba(163, 191, 216, 0.6);
+  --panel: rgba(255, 255, 255, 0.45);
+  --pad: clamp(1rem, 4vw, 4rem);
+}
+
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body {
+  margin: 0;
+  padding: 0 var(--pad) 3rem;
+  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.25; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ header */
+.site-header {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.25rem 0 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.site-title { font-weight: 600; color: var(--ink); text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.site-header nav a { color: var(--muted); text-decoration: none; }
+.site-header nav a[aria-current="page"],
+.site-header nav a:hover { color: var(--ink); text-decoration: underline; }
+
+main { padding-top: 1.5rem; }
+
+/* ------------------------------------------------------------------ About hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(16rem, 2fr) 3fr;
+  gap: 0 clamp(1rem, 3vw, 3rem);
+  align-items: start;
+}
+.hero > * { min-width: 0; }
+.hero-photo {
+  /* The halo: an ellipse that touches the box edges and ends in exactly --bg,
+     so the box itself is invisible. */
+  margin: 0 calc(-1 * var(--pad));
+  padding: calc(0.5 * var(--pad)) var(--pad) var(--pad);
+  background: radial-gradient(closest-side ellipse at 50% 50%,
+              var(--halo-1) 0%, var(--halo-1) 38%, var(--halo-2) 60%,
+              var(--halo-3) 80%, var(--bg) 100%);
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  /* The photo itself dissolves into the halo. */
+  -webkit-mask-image: radial-gradient(closest-side ellipse at 50% 48%, #000 30%, rgba(0,0,0,0.75) 55%, rgba(0,0,0,0.3) 78%, transparent 96%);
+          mask-image: radial-gradient(closest-side ellipse at 50% 48%, #000 30%, rgba(0,0,0,0.75) 55%, rgba(0,0,0,0.3) 78%, transparent 96%);
+}
+.hero-text h1 { margin: 0.25rem 0 0.25rem; font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
+.affiliation { margin: 0 0 1rem; color: var(--muted); }
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+}
+.profile-links a { color: var(--ink); display: inline-flex; align-items: center; gap: 0.3rem; text-decoration: none; }
+.profile-links a:hover { color: var(--link); }
+.icon { width: 1.35rem; height: 1.35rem; flex: none; }
+.cv-link {
+  margin-left: 0.6rem;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid currentColor;
+  border-radius: 0.4rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+}
+
+/* Segmented buttons: language, research view. */
+.lang-switch, .view-switch { display: inline-flex; border: 1px solid var(--rule); border-radius: 0.5rem; overflow: hidden; }
+.lang-switch button, .view-switch button {
+  padding: 0.25rem 0.8rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+}
+.lang-switch button[aria-pressed="true"], .view-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.intro { margin-top: 0.75rem; }
+.intro p { margin: 0; text-align: justify; hyphens: auto; }
+
+/* ------------------------------------------------------------------ folded sections */
+.fold { margin-top: 2rem; border-top: 1px solid var(--rule); }
+.fold-head { margin: 0; font-size: 1.35rem; }
+.fold-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.9rem 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 700;
+}
+.fold-triangle {
+  width: 0; height: 0;
+  border-top: 0.4em solid transparent;
+  border-bottom: 0.4em solid transparent;
+  border-left: 0.65em solid currentColor;
+  transition: transform 0.15s;
+}
+.fold-toggle[aria-expanded="true"] .fold-triangle { transform: rotate(90deg); }
+
+/* ------------------------------------------------------------------ CV tables */
+.cv-table { width: 100%; border-collapse: collapse; }
+.cv-table td { padding: 0.55rem 0.75rem 0.55rem 0; vertical-align: top; border-top: 1px solid var(--rule-soft); }
+.cv-table tr:first-child td { border-top: 0; }
+.cv-table td:last-child { padding-right: 0; }
+.cv-dates { width: 13.5rem; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); }
+.cv-org { width: 22%; text-align: right; }
+.cv-title { font-style: italic; }
+.cv-label { font-weight: 600; }
+.cv-outputs, .cv-see { margin: 0.2rem 0 0; }
+.cv-see { font-size: 0.92rem; }
+.cv-achievements { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+
+.badge {
+  display: inline-block;
+  padding: 0 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.3rem;
+  background: var(--panel);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+
+/* ------------------------------------------------------------------ Research */
+.research-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.research-bar h1 { margin: 0.5rem 0; }
+.research-bar .view-switch { margin-left: auto; }
+.tabs { display: flex; gap: 0.25rem; align-self: flex-end; }
+.tabs button {
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: none;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: -1px;
+}
+.tabs button[aria-selected="true"] { border-color: var(--rule); background: var(--bg); border-bottom: 1px solid var(--bg); }
+.topic { margin-top: 1.5rem; }
+.topic-summary { color: var(--muted); margin-top: -0.5rem; }
+.pub-list { padding-left: 1.4rem; }
+.pub { margin: 0.45rem 0; }
+.pub-title { font-style: italic; font-weight: normal; }
+.pub-venue { font-style: italic; }
+.pub-extra { font-size: 0.9rem; white-space: nowrap; }
+.funding {
+  margin-top: 1rem;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid var(--rule);
+  background: var(--panel);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------ Teaching */
+.materials { margin-top: 0.35rem; }
+.material-group ul { margin: 0.1rem 0 0.4rem; padding-left: 1.1rem; list-style: none; }
+.material-group li { margin: 0.15rem 0; }
+
+/* ------------------------------------------------------------------ Thoughts */
+.meta { color: var(--muted); margin-top: -0.5rem; }
+.cover { display: block; max-width: 48rem; margin: 1rem 0 1.5rem; border-radius: 4px; }
+.post-list { list-style: none; padding: 0; }
+.post-list li { display: flex; gap: 1rem; margin: 0.4rem 0; }
+.post-list time { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------------ footer */
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* ------------------------------------------------------------------ small screens */
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-photo { max-width: 32rem; margin: 0 auto; padding: 1rem; }
+  .profile-links { justify-content: center; margin-top: 0.5rem; }
+  .cv-table, .cv-table tbody, .cv-table tr, .cv-table td { display: block; width: auto; }
+  .cv-table td { border-top: 0; padding: 0.1rem 0; }
+  .cv-table tr { padding: 0.6rem 0; border-top: 1px solid var(--rule-soft); }
+  .cv-org { text-align: left; }
+  .research-bar .view-switch { margin-left: 0; }
+}
+
+/* Folded parts inside sections: course files, event groups */
+.fold-inline { margin-top: 0.35rem; }
+.fold-inline > .fold-toggle { width: auto; padding: 0.15rem 0; font-weight: 600; font-size: 0.95rem; }
+.fold-count { color: var(--muted); font-weight: normal; font-size: 0.9em; }

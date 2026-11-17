@@ -1,0 +1,17 @@
+{{- /* One publication: Authors. Title. Venue, Location. DOI/link · slides · preprint
+       Param: dict "p" (entry) "showType" (bool). */ -}}
+{{- $types := dict "thesis" "PhD thesis" "journal" "Journal" "conference" "Conference" "preprint" "Preprint" "competition" "Competition report" -}}
+{{- with .p -}}
+<li class="pub">
+  {{- if $.showType }}<span class="badge">{{ index $types .type }}</span> {{ end -}}
+  {{ delimit .authors ", " }}. <em class="pub-title">{{ .title }}</em>. {{ .venue }}{{ with .location }}, {{ . }}{{ end }}.
+  {{- $links := slice }}
+  {{- with .doi }}{{ $links = $links | append (dict "label" "DOI" "url" .) }}{{ end }}
+  {{- with .link }}{{ $links = $links | append (dict "label" "link" "url" .) }}{{ end }}
+  {{- with .slides }}{{ $links = $links | append (dict "label" "slides" "url" (relURL .)) }}{{ end }}
+  {{- with .preprint }}{{ $links = $links | append (dict "label" "preprint" "url" .) }}{{ end }}
+  {{- with $links }}
+  <span class="pub-links">{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.label }}</a>{{ end }}</span>
+  {{- end }}
+</li>
+{{- end -}}

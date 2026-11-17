@@ -1,0 +1,13 @@
+{{- /* One artefact: Authors. Title. Venue. Zenodo · GitHub · AFP · link
+       Param: the entry. */ -}}
+<li class="pub">
+  {{ delimit .authors ", " }}. <em class="pub-title">{{ .title }}</em>. {{ .venue }}.
+  {{- $links := slice }}
+  {{- with .zenodo }}{{ $links = $links | append (dict "label" "Zenodo" "url" .) }}{{ end }}
+  {{- with .github }}{{ $links = $links | append (dict "label" "GitHub" "url" .) }}{{ end }}
+  {{- with .afp }}{{ $links = $links | append (dict "label" "AFP" "url" .) }}{{ end }}
+  {{- with .link }}{{ $links = $links | append (dict "label" "link" "url" .) }}{{ end }}
+  {{- with $links }}
+  <span class="pub-links">{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.label }}</a>{{ end }}</span>
+  {{- end }}
+</li>

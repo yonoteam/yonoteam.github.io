@@ -1,0 +1,45 @@
+baseURL = "https://jjhym.com.mx/"
+locale = "en"
+title = "Jonathan Julián Huerta y Munive"
+
+# Only the page kinds this site uses: no tag/category listing pages.
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Researcher in interactive theorem proving, formal verification and their automation."
+  author = "Jonathan Julián Huerta y Munive"
+  # Cloudflare Web Analytics token (dashboard → Web Analytics → jjhym.com.mx → JS snippet).
+  # The script is added only to the published site (hugo.IsProduction), never to `hugo server`.
+  cloudflareAnalyticsToken = ""
+
+[markup.goldmark.renderer]
+  # Markdown only; raw HTML in content files is not rendered.
+  unsafe = false
+
+# The CV page renders to LaTeX; scripts/build-cv.sh compiles it to static/cv.pdf.
+[mediaTypes."text/x-tex"]
+  suffixes = ["tex"]
+
+[outputFormats.latex]
+  mediaType = "text/x-tex"
+  baseName = "cv"
+  isPlainText = true
+  notAlternative = true
+
+[menus]
+  [[menus.main]]
+    name = "About"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Research"
+    pageRef = "/research"
+    weight = 20
+  [[menus.main]]
+    name = "Teaching"
+    pageRef = "/teaching"
+    weight = 30
+  [[menus.main]]
+    name = "Thoughts"
+    pageRef = "/thoughts"
+    weight = 40

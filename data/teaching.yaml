@@ -1,0 +1,96 @@
+# Teaching. Most recent first.
+# courses[].materials: slides and exercise sheets you authored (paths under static/).
+#   kind: slides | exercises
+
+supervision:
+  - start: 02/09/2026
+    end: 29/01/2027
+    who: Semester 1, Software Eng. 3 groups
+    what: Semester project
+    topic: Small C programs
+    place: CPH, DK
+  - start: 12/02/2026
+    end: 15/05/2026
+    who: Semester 4, Software Eng. 3 groups
+    what: Semester project
+    topic: Compiler
+    place: CPH, DK
+  - start: 12/02/2024
+    end: 15/05/2024
+    who: Semester 3, Software Eng. 2 groups
+    what: Semester project
+    topic: Well Design App
+    place: CPH, DK
+  - start: 01/08/2021
+    end: 01/12/2021
+    who: Esaú A. Pérez Rosales
+    what: BSc project
+    topic: Isabelle tactics
+    topic_url: https://github.com/isabelle-utp/Hybrid-Verification/blob/4e52e14767012a676d4b917bd7da77829d66ac68/Real_Arith_Tactics.thy#L57
+    place: BUAP, MX
+  - start: 01/08/2016
+    end: 21/10/2016
+    who: Ana L. Abarca Gerasymenko
+    what: Competition
+    what_url: https://www.buap.mx/content/destacada-participaci%C3%B3n-de-estudiantes-de-la-buap-en-la-xiii-olimpiada-internacional-de
+    topic: Logic Olympiad
+    topic_url: https://olimpiada-logica.webnode.mx/historia/
+    place: B5M, MX
+  - start: 01/08/2016
+    end: 21/10/2016
+    who: Esaú A. Pérez Rosales
+    what: Competition
+    what_url: https://www.buap.mx/content/destacada-participaci%C3%B3n-de-estudiantes-de-la-buap-en-la-xiii-olimpiada-internacional-de
+    topic: Logic Olympiad
+    topic_url: https://olimpiada-logica.webnode.mx/historia/
+    place: B5M, MX
+
+courses:
+  - id: itv-2026
+    start: 07/09/2026
+    end: 04/01/2027
+    title: Industrial Test and Verification
+    org: Aalborg University in CPH
+    org_url: https://www.en.aau.dk/copenhagen
+    country: DK
+    materials:
+      - group: LTL and CTL model checking
+        items:
+          - { kind: exercises, label: LTL model checking, url: /files/teaching/itv-2026/ltl_model_checking_ex.pdf }
+          - { kind: exercises, label: "Model checking in practice: Spin and TLA+", url: /files/teaching/itv-2026/spin_and_tlaplus_ex.pdf }
+      - group: Model-checking algorithms
+        items:
+          - { kind: exercises, label: Model-checking algorithms, url: /files/teaching/itv-2026/model_checking_ex.pdf }
+          - { kind: exercises, label: From an LTL formula to a Büchi automaton, url: /files/teaching/itv-2026/extra_ltl_to_buchi_ex.pdf }
+      - group: SAT and SMT solving
+        items:
+          - { kind: exercises, label: SAT and SMT solving, url: /files/teaching/itv-2026/sat_smt_ex.pdf }
+          - { kind: exercises, label: Learning from conflicts (CDCL), url: /files/teaching/itv-2026/cdcl_ex.pdf }
+      - group: Runtime monitoring
+        items:
+          - { kind: slides,    label: Introduction to runtime monitoring, url: /files/teaching/itv-2026/intro_runtime_monitoring.pdf }
+          - { kind: exercises, label: Runtime monitoring, url: /files/teaching/itv-2026/runtime_monitoring_ex.pdf }
+
+  - id: mtcps-2026
+    start: 10/02/2026
+    end: 08/06/2026
+    title: Models and Tools for Cyber-Physical Systems (DSNSWCB535)
+    org: Aalborg University in CPH
+    org_url: https://www.en.aau.dk/copenhagen
+    country: DK
+    materials:
+      - group: Class sheets
+        items:
+          - { kind: exercises, label: "Class sheet 1: feedback control (PID)", url: /files/teaching/mtcps-2026/class_sheet_pid.pdf }
+          - { kind: exercises, label: "Class sheet 2: hybrid systems", url: /files/teaching/mtcps-2026/class_sheet_hs.pdf }
+
+  - { start: 24/04/2023, end: 01/07/2023, title: Selected Topics in Programming (DSNSWFK212), org: Aalborg University in CPH, org_url: "https://www.en.aau.dk/copenhagen", country: DK }
+  - { start: 24/04/2023, end: 01/07/2023, title: Applied Programming (NDAK14007U), org: University of Copenhagen, org_url: "https://di.ku.dk/", country: DK }
+  - { start: 12/09/2022, end: 10/10/2022, title: Teaching assistant Isabelle/HOL (NDAA09026U), org: University of Copenhagen, org_url: "https://di.ku.dk/", country: DK }
+  - { start: 06/09/2021, end: 12/11/2021, title: Teaching assistant Isabelle/HOL (NDAA09026U), org: University of Copenhagen, org_url: "https://di.ku.dk/", country: DK }
+  - { start: 24/02/2020, end: 15/05/2020, title: Teaching assistant Verification (COM4507), org: University of Sheffield, org_url: "https://www.sheffield.ac.uk/dcs", country: UK }
+  - { start: 24/02/2020, end: 15/05/2020, title: Teaching assistant Logic in CS (COM2107), org: University of Sheffield, org_url: "https://www.sheffield.ac.uk/dcs", country: UK }
+  - { start: 25/02/2019, end: 17/05/2019, title: Teaching assistant Logic in CS (COM2107), org: University of Sheffield, org_url: "https://www.sheffield.ac.uk/dcs", country: UK }
+  - { start: 25/09/2017, end: 24/11/2017, title: Teaching assistant Machine Learning (COM6509), org: University of Sheffield, org_url: "https://www.sheffield.ac.uk/dcs", country: UK }
+  - { start: 27/02/2015, end: 24/09/2016, title: High-school Propositional and Predicate Logic, org: BUAP-B5M, org_url: "https://b5m.buap.mx/", country: MX }
+  - { start: 27/08/2014, end: 12/12/2014, title: Teaching assistant Differential Calculus (MAT90), org: BUAP, org_url: "https://www.fcfm.buap.mx/", country: MX }

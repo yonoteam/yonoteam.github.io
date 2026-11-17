@@ -1,0 +1,13 @@
+# Hugo build output and caches
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# WordPress export, stats and contact-form messages: private, never publish
+/old_data/
+/private/
+
+.DS_Store
+
+# Agent working files
+/agents/

@@ -1,0 +1,133 @@
+{{ define "main" }}
+{{- $pubs := hugo.Data.publications }}
+{{- $arts := hugo.Data.artefacts }}
+{{- $events := hugo.Data.events }}
+{{- $topics := hugo.Data.topics }}
+{{- $sections := slice
+  (dict "type" "thesis" "name" "PhD thesis")
+  (dict "type" "journal" "name" "Journal articles")
+  (dict "type" "conference" "name" "Conference and workshop articles")
+  (dict "type" "preprint" "name" "Preprints")
+  (dict "type" "competition" "name" "Competition reports") }}
+{{- $kinds := slice
+  (dict "kind" "organized" "name" "Organized")
+  (dict "kind" "speaker" "name" "Speaker")
+  (dict "kind" "attended" "name" "Attended") }}
+
+<div class="research">
+  <div class="research-bar">
+    <h1>{{ .Title }}</h1>
+    <div class="tabs" role="tablist" aria-label="Research">
+      <button type="button" role="tab" id="tab-publications" aria-controls="panel-publications" aria-selected="true">Publications</button>
+      <button type="button" role="tab" id="tab-artefacts" aria-controls="panel-artefacts" aria-selected="false" tabindex="-1">Artefacts</button>
+      <button type="button" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="false" tabindex="-1">Events</button>
+    </div>
+    <div class="view-switch" role="group" aria-label="View">
+      <button type="button" data-view="topic" aria-pressed="true">By topic</button>
+      <button type="button" data-view="chrono" aria-pressed="false">Chronological</button>
+    </div>
+  </div>
+
+  {{/* ------------------------------------------------------------ Publications */}}
+  <section role="tabpanel" id="panel-publications" aria-labelledby="tab-publications">
+    <div data-view-panel="topic">
+      {{- range $topics }}
+      {{- $t := . }}
+      {{- $items := where $pubs "topic" $t.id }}
+      {{- if $items }}
+      <section class="topic" id="topic-{{ $t.id }}">
+        <h2>{{ $t.name }}</h2>
+        {{- with $t.summary }}<p class="topic-summary">{{ . }}</p>{{ end }}
+        <ul class="pub-list">
+          {{- range sort $items "year" "desc" }}{{ partial "pub.html" (dict "p" . "showType" true) }}{{ end }}
+        </ul>
+        {{- with $t.funding }}<p class="funding">{{ . | markdownify }}</p>{{ end }}
+      </section>
+      {{- end }}
+      {{- end }}
+    </div>
+    <div data-view-panel="chrono" hidden>
+      {{- range $sections }}
+      {{- $items := where $pubs "type" .type }}
+      {{- if $items }}
+      <section>
+        <h2>{{ .name }}</h2>
+        <ol class="pub-list" reversed>
+          {{- range $items }}{{ partial "pub.html" (dict "p" . "showType" false) }}{{ end }}
+        </ol>
+      </section>
+      {{- end }}
+      {{- end }}
+    </div>
+  </section>
+
+  {{/* ------------------------------------------------------------ Artefacts */}}
+  <section role="tabpanel" id="panel-artefacts" aria-labelledby="tab-artefacts" hidden>
+    <div data-view-panel="topic">
+      {{- range $topics }}
+      {{- $t := . }}
+      {{- $items := where $arts "topic" $t.id }}
+      {{- if $items }}
+      <section class="topic" id="artefacts-{{ $t.id }}">
+        <h2>{{ $t.name }}</h2>
+        <ul class="pub-list">
+          {{- range sort $items "year" "desc" }}{{ partial "artefact.html" . }}{{ end }}
+        </ul>
+        {{- with $t.funding }}<p class="funding">{{ . | markdownify }}</p>{{ end }}
+      </section>
+      {{- end }}
+      {{- end }}
+    </div>
+    <div data-view-panel="chrono" hidden>
+      <section>
+        <h2>Artefacts and software</h2>
+        <ol class="pub-list" reversed>
+          {{- range $arts }}{{ partial "artefact.html" . }}{{ end }}
+        </ol>
+      </section>
+    </div>
+  </section>
+
+  {{/* ------------------------------------------------------------ Events */}}
+  <section role="tabpanel" id="panel-events" aria-labelledby="tab-events" hidden>
+    <div data-view-panel="topic">
+      {{- range $topics }}
+      {{- $t := . }}
+      {{- $items := where $events "topic" $t.id }}
+      {{- if $items }}
+      <section class="fold" id="events-{{ $t.id }}">
+        <h2 class="fold-head">
+          <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="events-{{ $t.id }}-body">
+            <span class="fold-triangle" aria-hidden="true"></span>{{ $t.name }} <span class="fold-count">({{ len $items }})</span>
+          </button>
+        </h2>
+        <div class="fold-body" id="events-{{ $t.id }}-body" hidden>
+          <table class="cv-table"><tbody>
+            {{- range $items }}{{ partial "event.html" (dict "e" . "showKind" true) }}{{ end }}
+          </tbody></table>
+          {{- with $t.funding }}<p class="funding">{{ . | markdownify }}</p>{{ end }}
+        </div>
+      </section>
+      {{- end }}
+      {{- end }}
+    </div>
+    <div data-view-panel="chrono" hidden>
+      {{- range $kinds }}
+      {{- $items := where $events "kind" .kind }}
+      <section class="fold" id="events-{{ .kind }}">
+        <h2 class="fold-head">
+          <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="events-{{ .kind }}-body">
+            <span class="fold-triangle" aria-hidden="true"></span>{{ .name }} <span class="fold-count">({{ len $items }})</span>
+          </button>
+        </h2>
+        <div class="fold-body" id="events-{{ .kind }}-body" hidden>
+          <table class="cv-table"><tbody>
+            {{- range $items }}{{ partial "event.html" (dict "e" . "showKind" false) }}{{ end }}
+          </tbody></table>
+        </div>
+      </section>
+      {{- end }}
+    </div>
+  </section>
+</div>
+{{ end }}

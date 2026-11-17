@@ -1,0 +1,28 @@
+{{- /* CV-style table for positions and activities. Param: the list of entries. */ -}}
+<table class="cv-table">
+  <tbody>
+  {{- range $e := . }}
+    <tr>
+      <td class="cv-dates">{{ .start }} – {{ .end }}</td>
+      <td class="cv-main">
+        <span class="cv-title">{{ .title }}</span>
+        {{- with .outputs }}
+        <p class="cv-outputs"><span class="cv-label">Research outputs:</span> {{ . | markdownify }}</p>
+        {{- end }}
+        {{- range .details }}
+        <p class="cv-outputs"><span class="cv-label">{{ .label }}:</span> {{ .text | markdownify }}</p>
+        {{- end }}
+        {{- with .achievements }}
+        <ul class="cv-achievements">
+          {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
+        </ul>
+        {{- end }}
+        {{- with .see }}
+        <p class="cv-see">See: {{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url | relURL }}">{{ $l.label }}</a>{{ end }}</p>
+        {{- end }}
+      </td>
+      <td class="cv-org">{{ with $e.org_url }}<a href="{{ . }}">{{ $e.org }}</a>{{ else }}{{ $e.org }}{{ end }}, {{ $e.country }}</td>
+    </tr>
+  {{- end }}
+  </tbody>
+</table>

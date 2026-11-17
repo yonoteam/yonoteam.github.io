@@ -1,0 +1,306 @@
+# Events. kind: organized | speaker | attended.   topic: an id from data/topics.yaml
+# Speaker events: `talk` is your talk's title (optional); `invited: true` marks invited
+# presentations and tutorials; `slides` is a path under static/.
+# Order within each kind: most recent first.
+
+# ---------------------------------------------------------------- organized
+- kind: organized
+  start: 18/05/2026
+  end: 19/05/2026
+  event: AI, Proof and Verification workshop (co-located with FM)
+  url: https://aipvconf.org/
+  place: Tokyo, JP
+  topic: automation
+
+- kind: organized
+  start: 06/10/2025
+  end: 10/10/2025
+  event: "Tutorial at CICM 2025: Machine learning for the Isabelle proof assistant"
+  url: https://cicm-conference.org/2025/cicm.php?event=ml-isabelle&menu=general
+  place: Brasilia, BR
+  topic: automation
+
+- kind: organized
+  start: 16/06/2025
+  end: 20/06/2025
+  event: "Tutorial at PLDI 2025: Verifying Cyber-Physical Systems with IsaVODEs"
+  url: https://pldi25.sigplan.org/details/pldi-2025-tutorials/6/Verifying-Cyber-Physical-Systems-with-IsaVODEs
+  place: Seoul, KR
+  topic: cps
+
+# ---------------------------------------------------------------- speaker
+
+- kind: speaker
+  start: 20/10/2026
+  end: 20/10/2026
+  event: DTU webinar
+  talk: "GenAI agents: model, harness, environment"
+  place: Online, DK
+  topic: automation
+  invited: true
+  slides: /files/slides/2026-dtu-webinar-genai-agents.pdf
+
+- kind: speaker
+  start: 21/09/2026
+  end: 25/09/2026
+  event: CICM 2026
+  url: https://cicm-conference.org/2026/
+  talk: A project report on proof data extraction, interaction, and evaluation in Isabelle
+  place: Ljubljana, SI
+  topic: automation
+  slides: /files/slides/2026-cicm-proof-data.pdf
+
+- kind: speaker
+  start: 18/05/2026
+  end: 18/05/2026
+  event: AIPV 2026
+  url: https://aipvconf.org/
+  talk: Automated Sketching and Repairing of Large Mechanised Proofs
+  place: Tokyo, JP
+  topic: automation
+
+- kind: speaker
+  start: 31/08/2025
+  end: 05/09/2025
+  event: AITP 2025
+  url: https://aitp-conference.org/2025/
+  talk: Reaping the fruits of the Isabelle/RL project
+  place: Aussois, FR
+  topic: automation
+  slides: /files/slides/2025-aitp-isabelle-rl-report.pdf
+
+- kind: speaker
+  start: 07/04/2025
+  end: 08/04/2025
+  event: EuroProofNet workshop
+  url: https://europroofnet.github.io/wg5-edinburgh25/
+  talk: "DeepIsaHOL progress report: current machine learning for the Isabelle proof assistant"
+  place: Edinburgh, SCT
+  topic: automation
+  slides: /files/slides/2025-europroofnet-deepisahol.pdf
+
+- kind: speaker
+  start: 01/09/2024
+  end: 14/09/2024
+  event: Isabelle Workshop 2024
+  url: https://sketis.net/isabelle/isabelle-workshop-2024
+  talk: "Project proposal: Reinforcement learning on the Isabelle proof assistant"
+  place: Tbilisi, GE
+  topic: automation
+  slides: /files/slides/2024-isabelle-workshop-isabelle-rl.pdf
+
+- kind: speaker
+  start: 01/09/2024
+  end: 14/09/2024
+  event: AITP 2024
+  url: https://aitp-conference.org/2024/
+  talk: "Isabelle/RL Project Proposal: Reinforcement learning on the Isabelle proof assistant"
+  place: Aussois, FR
+  topic: automation
+  slides: /files/slides/2024-aitp-isabelle-rl.pdf
+
+- kind: speaker
+  start: 28/09/2022
+  end: 30/09/2022
+  event: RV 2022
+  url: https://rv22.gitlab.io/
+  talk: Relaxing safety for metric first-order temporal logic (MFOTL) via dynamic free variables
+  place: Tbilisi, GE
+  topic: rm
+  slides: /files/slides/2022-rv-dynamic-free-variables.pdf
+
+- kind: speaker
+  start: 20/11/2021
+  end: 26/11/2021
+  event: FM 2021
+  url: https://lcs.ios.ac.cn/fm2021/
+  talk: "Hybrid Systems Verification with Isabelle/HOL: Simpler Syntax, Better Models, Faster Proofs"
+  place: Beijing, CN (online)
+  topic: cps
+  slides: /files/slides/2021-fm-hybrid-systems-isabelle.pdf
+
+- kind: speaker
+  start: 19/10/2020
+  end: 23/10/2020
+  event: 2020 National Congress of Mathematics (SMM)
+  url: https://www.youtube.com/watch?v=A9F9_oRuHyE&ab_channel=smm_oficial
+  talk: Differential Hoare Logic
+  place: Online, MX
+  topic: cps
+  invited: true
+  slides: /files/slides/2020-smm-differential-hoare-logic.pdf
+
+- kind: speaker
+  start: 14/09/2020
+  end: 17/09/2020
+  event: SEFM 2020
+  url: https://event.cwi.nl/sefm2020/
+  talk: Affine Systems of ODEs in Isabelle/HOL for Hybrid-program Verification
+  place: Amsterdam, NL (online)
+  topic: cps
+  slides: /files/slides/2020-sefm-affine-odes.pdf
+
+- kind: speaker
+  start: 08/04/2020
+  end: 11/04/2020
+  event: RAMiCS 2020
+  talk: Differential Hoare logics and refinement calculi for hybrid systems with Isabelle/HOL
+  place: Palaiseau, FR (online)
+  topic: cps
+  slides: /files/slides/2020-ramics-differential-hoare-refinement.pdf
+
+- kind: speaker
+  start: 03/12/2018
+  end: 13/12/2019
+  event: Isabelle courses (1st and 3rd in Puebla; 2nd Isabelle Tutorial Week in Oslo)
+  url: https://www.mn.uio.no/ifi/english/research/projects/cpslab/dissemination/Isabelle-Tutorial-week.html
+  talk: Verifying Hybrid Systems with Modal Kleene Algebra
+  place: Puebla, MX & Oslo, NO
+  topic: cps
+  invited: true
+  slides: /files/slides/2019-oslo-isabelle-tutorial.pdf
+
+- kind: speaker
+  start: 29/10/2018
+  end: 02/11/2018
+  event: RAMiCS 2018
+  url: http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=69976&copyownerid=105354
+  talk: Verifying hybrid systems with MKA
+  place: Groningen, NL
+  topic: cps
+  slides: /files/slides/2018-ramics-hybrid-mka.pdf
+
+- kind: speaker
+  start: 07/12/2015
+  end: 09/12/2015
+  event: 4ELC
+  talk: Topos and some of their applications
+  place: Zacatlán, MX
+  topic: other
+  slides: /files/slides/2015-toposes.pdf
+
+- kind: speaker
+  start: 31/08/2015
+  end: 04/09/2015
+  event: 2CIMA & XLVII SMM Congress
+  talk: "Type theory (HoTT): Homotopy type theory"
+  place: Hermosillo, MX
+  topic: other
+
+- kind: speaker
+  start: 26/10/2014
+  end: 31/10/2014
+  event: XLVII SMM Congress
+  talk: "Descriptive set theory: a model for empiric reasoning"
+  place: Durango, MX
+  topic: other
+
+- kind: speaker
+  start: 03/09/2013
+  end: 07/09/2013
+  event: 9th week of mathematics
+  talk: Many-valued logics
+  place: Puebla, MX
+  topic: other
+
+# ---------------------------------------------------------------- attended
+
+- kind: attended
+  start: 06/10/2025
+  end: 10/10/2025
+  event: 18th Conference on Intelligent Computer Mathematics
+  url: https://cicm-conference.org/2025/cicm.php?event=&menu=general
+  place: Brasilia, BR
+  topic: automation
+
+- kind: attended
+  start: 04/09/2022
+  end: 09/09/2022
+  event: 7th Conference on Artificial Intelligence and Theorem Proving
+  url: https://aitp-conference.org/2022/
+  place: Aussois, FR
+  topic: automation
+
+- kind: attended
+  start: 14/04/2019
+  end: 18/04/2019
+  event: Midlands Graduate School
+  url: http://www.cs.nott.ac.uk/MGS/
+  place: Birmingham, UK
+  topic: other
+
+- kind: attended
+  start: 19/03/2019
+  end: 22/03/2019
+  event: CyPhyAssure Spring School
+  url: https://www.cs.york.ac.uk/circus/CyPhyAssure/school/
+  place: York, UK
+  topic: cps
+
+- kind: attended
+  start: 09/04/2018
+  end: 13/04/2018
+  event: Midlands Graduate School
+  url: https://www.cs.nott.ac.uk/MGS/
+  place: Nottingham, UK
+  topic: other
+
+- kind: attended
+  start: 11/12/2017
+  end: 15/12/2017
+  event: School and Workshop on Univalent Mathematics
+  url: https://unimath.github.io/bham2017/
+  place: Birmingham, UK
+  topic: other
+
+- kind: attended
+  start: 09/04/2017
+  end: 13/04/2017
+  event: Midlands Graduate School
+  url: https://www.cs.le.ac.uk/events/mgs2017/
+  place: Leicester, UK
+  topic: other
+
+- kind: attended
+  start: 24/09/2016
+  end: 24/09/2016
+  event: XIII Logic Olympiad
+  place: Guadalajara, MX
+  topic: other
+
+- kind: attended
+  start: 22/05/2015
+  end: 22/05/2015
+  event: XII Logic Olympiad
+  place: Guanajuato, MX
+  topic: other
+
+- kind: attended
+  start: 02/06/2014
+  end: 20/06/2014
+  event: Carnegie Mellon University Logic Summer School
+  place: Pittsburgh, US
+  topic: other
+
+- kind: attended
+  start: 27/10/2013
+  end: 01/11/2013
+  event: XLVI SMM National Congress of Mathematics
+  url: https://www.matem.unam.mx/actividades/congresos/2013/xlvi-congreso-nacional-de-la-sociedad-matematica-mexicana
+  place: Mérida, MX
+  topic: other
+
+- kind: attended
+  start: 25/06/2013
+  end: 15/07/2013
+  event: 21st Annual Wolfram Summer School
+  url: https://education.wolfram.com/summer-school/alumni/2013/
+  place: Waltham, US
+  topic: other
+
+- kind: attended
+  start: 25/11/2011
+  end: 27/11/2011
+  event: Startup Weekend
+  place: Puebla, MX
+  topic: other

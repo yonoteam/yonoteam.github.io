@@ -1,0 +1,14 @@
+{{- /* Escape a string for LaTeX; Markdown [text](url) links become \href, *x* becomes \emph. */ -}}
+{{- $s := string . -}}
+{{- $s = replace $s "\\" "\\textbackslash{}" -}}
+{{- $s = replaceRE `([&%$#_{}])` `\$1` $s -}}
+{{- $s = replace $s "~" "\\textasciitilde{}" -}}
+{{- $s = replace $s "^" "\\textasciicircum{}" -}}
+{{- $s = replaceRE `\[([^\]]+)\]\(([^)\s]+)\)` `\href{$2}{$1}` $s -}}
+{{- /* Inside \href URLs a tilde must be written \~. */ -}}
+{{- $s = replaceRE `(\\href\{[^\s]*?)\\textasciitilde\\\{\\\}` `$1\~` $s -}}
+{{- $s = replaceRE `(\\href\{[^\s]*?)\\textasciitilde\{\}` `$1\~` $s -}}
+{{- $s = replaceRE `\*([^*]+)\*` `\emph{$1}` $s -}}
+{{- $s = replace $s "–" "--" -}}
+{{- $s = replaceRE `"([^"]*)"` "``$1''" $s -}}
+{{- return $s -}}

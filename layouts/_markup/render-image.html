@@ -1,0 +1,13 @@
+{{- /* Resolve Markdown image paths against the page's own files, then the
+       site-wide content files, so `![](images/x.jpg)` works from any page. */ -}}
+{{- $src := .Destination -}}
+{{- $img := or (.Page.Resources.Get $src) (resources.Get $src) -}}
+{{- if not $img -}}
+  {{- with site.Home.Resources.Get $src }}{{ $img = . }}{{ end -}}
+{{- end -}}
+{{- if $img -}}
+<img src="{{ $img.RelPermalink }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if in (slice "image/jpeg" "image/png" "image/gif" "image/webp") $img.MediaType.Type }} width="{{ $img.Width }}" height="{{ $img.Height }}"{{ end }}>
+{{- else -}}
+  {{- if not (urls.Parse $src).Scheme }}{{ errorf "Image %q not found (used in %s)" $src .Page.File.Path }}{{ end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

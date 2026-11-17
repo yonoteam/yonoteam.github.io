@@ -1,0 +1,14 @@
+{{- /* One event as a table row. Param: dict "e" (entry) "showKind" (bool). */ -}}
+{{- $kinds := dict "organized" "Organized" "speaker" "Speaker" "attended" "Attended" -}}
+{{- with .e -}}
+<tr>
+  <td class="cv-dates">{{ .start }} – {{ .end }}</td>
+  <td class="cv-main">
+    {{- if $.showKind }}<span class="badge">{{ index $kinds .kind }}{{ if .invited }} · invited{{ end }}</span> {{ else if .invited }}<span class="badge">invited</span> {{ end -}}
+    {{- with .talk }}<span class="cv-title">{{ . }}</span><br>{{ end -}}
+    {{- with .url }}<a href="{{ . }}">{{ $.e.event }}</a>{{ else }}{{ .event }}{{ end -}}
+    {{- with .slides }} · <a href="{{ . | relURL }}">slides</a>{{ end }}
+  </td>
+  <td class="cv-org">{{ .place }}</td>
+</tr>
+{{- end -}}

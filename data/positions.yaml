@@ -1,0 +1,153 @@
+# Positions, most recent first. Shown on About (unfoldable table) and in the PDF CV.
+# Dates: free text as you want them displayed.
+# `outputs`: one line summarising research outputs (optional).
+# `see`: links to related parts of the site (optional).
+- start: 01/12/2025
+  end: Current
+  title: Assistant Professor
+  org: Aalborg University in CPH
+  org_url: https://www.en.aau.dk/copenhagen
+  country: DK
+  outputs: 2 articles on the use of generative AI to automate ITPs, 2 proof artefacts
+  achievements:
+    - Co-organized the AI, Proof and Verification workshop co-located with FM2026
+    - Co-taught a course on Models and Tools for Cyber-Physical Systems (CPSs)
+    - Carried out 3 project supervisions on implementing compilers
+  see:
+    - { label: Automation research, url: /research/#topic-automation }
+    - { label: Teaching, url: /teaching/ }
+
+- start: 01/10/2023
+  end: 01/12/2025
+  title: "MSCA fellow: Machine learning on ITPs"
+  org: Czech Technical University
+  org_url: https://www.ciirc.cvut.cz/
+  country: CZ
+  outputs: 3 conference articles, 1 journal article, 3 proof artefacts
+  achievements:
+    - Organized 2 workshops, 1 on CPSs in Seoul and 1 on GenAI and ITPs in Brasilia
+    - Created data-extraction, REPLs, and proof-repair algorithms for the Isabelle ITP
+    - Trained generative AI models on Isabelle data for predicting users' next steps
+    - "Integrated foundation models into the Isabelle proof assistant ([video](https://youtu.be/Uq7I5sGaHo0))"
+    - Continued previous research on runtime and cyber-physical systems verification
+  see:
+    - { label: Automation research, url: /research/#topic-automation }
+    - { label: Events, url: /research/?tab=events }
+
+- start: 01/07/2023
+  end: 29/02/2024
+  title: Assistant Professor
+  org: Aalborg University in CPH
+  org_url: https://www.en.aau.dk/copenhagen
+  country: DK
+  achievements:
+    - Co-designed the course on Interactive Theorem Provers for 2024 MSc students
+    - Carried out 2 project supervisions for 3rd semester software engineering students
+    - Participated in 10 exam evaluations for software engineering students
+  see:
+    - { label: Teaching, url: /teaching/ }
+
+- start: 22/02/2023
+  end: 01/07/2023
+  title: Teaching Assistant
+  org: University of Copenhagen
+  org_url: https://di.ku.dk/
+  country: DK
+  achievements:
+    - Carried out the Applied Programming (APP) module introducing the C++ programming language to non-computer science students.
+  see:
+    - { label: Teaching, url: /teaching/ }
+
+- start: 22/02/2021
+  end: 21/02/2023
+  title: "Postdoc: runtime verification"
+  org: University of Copenhagen
+  org_url: https://di.ku.dk/
+  country: DK
+  outputs: 2 conference articles, 1 competition report
+  achievements:
+    - Improved a runtime monitoring tool by generalising its input specifications.
+    - Formally verified in a proof assistant the correctness of my generalisation.
+  see:
+    - { label: Runtime monitoring research, url: /research/#topic-rm }
+
+- start: 26/09/2016
+  end: 28/05/2021
+  title: PhD with integrated MSc in Computer Science
+  org: University of Sheffield
+  org_url: https://www.sheffield.ac.uk/dcs
+  country: UK
+  outputs: 3 conference articles, 1 journal article, 1 competition report, 2 artefacts
+  achievements:
+    - Created a cyber-physical systems verification tool in a proof assistant.
+    - Improved the tool with increased automation and program-refinement capabilities.
+  see:
+    - { label: CPS verification research, url: /research/#topic-cps }
+
+- start: 19/02/2018
+  end: 25/10/2018
+  title: "Data scientist: machine learning"
+  org: Twinkl Educational Publishing
+  org_url: https://www.twinkl.dk/
+  country: UK
+  achievements:
+    - Performed SQL data analysis and created Python-based machine learning models to predict subscription upgrades based on users' website behaviour.
+    - Created Tableau dashboards to track the progress of various metrics for the ESL/EAL department, the Chief Customer Officer, and the BBC Children project.
+
+- start: 27/02/2015
+  end: 24/09/2016
+  title: High school and undergraduate educator
+  org: BUAP-B5M
+  org_url: https://b5m.buap.mx/
+  country: MX
+  achievements:
+    - Prepared a mathematical logic course for high-school students.
+    - "Led the students to participate and win the [International 12th and 13th Logic Olympiad](https://xdoc.mx/preview/la-academia-mexicana-de-logica-ac-y-la-universidad-de-5f71621d01b1d)."
+  see:
+    - { label: Teaching, url: /teaching/ }
+
+- start: 27/08/2014
+  end: 03/01/2015
+  title: Data analyst and consultor
+  org: Krisálida
+  country: MX
+  achievements:
+    - Did various analyses for 2 small businesses including SWOT, MS Excel-based data cleansing and ANOVA analysis of their products' mean prices.
+
+- start: 15/01/2011
+  end: 17/10/2011
+  title: English as a foreign language facilitator
+  org: Angloamericano
+  org_url: https://angloamericano.com.mx/
+  country: MX
+  achievements:
+    - Taught over 15 English courses from basic (A1) to advanced level (B2).
+    - Capacitated Volkswagen professionals in business-English skills.
+
+- start: 07/06/2010
+  end: 07/07/2010
+  title: Assistant language facilitator
+  org: Harmon Hall
+  org_url: https://www.harmonhall.com/
+  country: MX
+  achievements:
+    - Completed training to be a teacher of English as a foreign language.
+    - Assisted in the teaching of a basic (A1) course.
+
+- start: 07/06/2010
+  end: 07/07/2010
+  title: Sales researcher
+  org: Lexmark
+  org_url: https://www.lexmark.com/es_mx.html
+  country: MX
+  achievements:
+    - Searched for printer and multifunctional distributors, printing managed services, and document digitalisation companies, and created a database for the sales dept.
+
+- start: 21/03/2009
+  end: 30/04/2009
+  title: Document translator
+  org: Hewlett Packard
+  org_url: https://www.hp.com/mx-es/shop/
+  country: MX
+  achievements:
+    - Translated publicity and information leaflets, brochures and posters for the sales dept.

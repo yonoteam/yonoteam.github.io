@@ -1,0 +1,15 @@
+{{- /*
+  A section that starts folded. Its body is `hidden` (display: none), so the browser's
+  find-in-page cannot see it until the reader unfolds it with the triangle button.
+  Params: dict "id" "title" "body" (HTML).
+*/ -}}
+<section class="fold" id="{{ .id }}">
+  <h2 class="fold-head">
+    <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="{{ .id }}-body">
+      <span class="fold-triangle" aria-hidden="true"></span>{{ .title }}
+    </button>
+  </h2>
+  <div class="fold-body" id="{{ .id }}-body" hidden>
+    {{ .body }}
+  </div>
+</section>

@@ -1,0 +1,69 @@
+# Artefacts and software (Research → Artefacts tab, and the end of the PDF CV).
+# Most recent first.
+#   topic: an id from data/topics.yaml
+# Links, each shown as a word after the entry (all optional):
+#   zenodo -> "Zenodo"   github -> "GitHub"   afp -> "AFP"   link -> "link"
+
+- year: 2026
+  topic: automation
+  authors: [Jonathan Julián Huerta y Munive]
+  title: DeepIsaHOL
+  venue: Software and CICM 2026 artefact
+  zenodo: https://doi.org/10.5281/zenodo.15080048
+  github: https://github.com/yonoteam/DeepIsaHOL
+
+- year: 2026
+  topic: other
+  authors: [Asta Halkjær Boserup, Jonathan Julián Huerta y Munive, Anders Schlichtkrull]
+  title: Completeness of the Q0 Higher-Order Logic
+  venue: Archive of Formal Proofs 2026
+  afp: https://isa-afp.org/entries/Q0_Completeness.html
+
+- year: 2025
+  topic: cps
+  authors: [Dustin Bryant, Jonathan Julián Huerta y Munive, Simon Foster]
+  title: Numerical Methods in Isabelle
+  venue: SEFM 2026 artefact
+  zenodo: https://doi.org/10.5281/zenodo.17679525
+
+- year: 2025
+  topic: automation
+  authors: [Chengsong Tan, Jonathan Julián Huerta y Munive]
+  title: Supersketch and Superfix
+  venue: Software
+  github: https://github.com/ChengsongTan/super_sketch_and_super_fix
+
+- year: 2024
+  topic: automation
+  authors: [Chengsong Tan, Alastair Donaldson, Jonathan Julián Huerta y Munive, John Wickerson]
+  title: "Artefact for \"The Burden of Proof: Automated Tooling for Rapid Iteration on Large Mechanised Proofs\""
+  venue: FormaliSE 2025 artefact
+  zenodo: https://doi.org/10.5281/zenodo.14273541
+
+- year: 2024
+  topic: rm
+  authors: [Andrei Herasimau, Jonathan Julián Huerta y Munive, Leonardo Lima, Martin Raszyk, Dmitriy Traytel]
+  title: A Verified Proof Checker for Metric First-Order Temporal Logic
+  venue: Archive of Formal Proofs 2024
+  afp: https://www.isa-afp.org/entries/MFOTL_Checker.html
+
+- year: 2020
+  topic: cps
+  authors: [Simon Foster, Frank Zeyda, Kangfeng Ye, Jonathan Julián Huerta y Munive, Pedro Ribeiro, James Baxter, Burkhart Wolff, Chung-Kil Hur, Christian Pardillo Laursen, Fang Yan]
+  title: Isabelle/UTP
+  venue: Software
+  github: https://github.com/isabelle-utp
+
+- year: 2020
+  topic: cps
+  authors: [Jonathan Julián Huerta y Munive]
+  title: Matrices for ODEs
+  venue: Archive of Formal Proofs 2020
+  afp: https://isa-afp.org/entries/Matrices_for_ODEs.html
+
+- year: 2019
+  topic: cps
+  authors: [Jonathan Julián Huerta y Munive]
+  title: Verification Components for Hybrid Systems
+  venue: Archive of Formal Proofs 2019
+  afp: https://isa-afp.org/entries/Hybrid_Systems_VCs.html
