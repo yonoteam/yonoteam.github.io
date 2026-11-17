@@ -16,6 +16,7 @@
   start: 06/10/2025
   end: 10/10/2025
   event: "Tutorial at CICM 2025: Machine learning for the Isabelle proof assistant"
+  tutorial: true
   url: https://cicm-conference.org/2025/cicm.php?event=ml-isabelle&menu=general
   place: Brasilia, BR
   topic: automation
@@ -24,6 +25,7 @@
   start: 16/06/2025
   end: 20/06/2025
   event: "Tutorial at PLDI 2025: Verifying Cyber-Physical Systems with IsaVODEs"
+  tutorial: true
   url: https://pldi25.sigplan.org/details/pldi-2025-tutorials/6/Verifying-Cyber-Physical-Systems-with-IsaVODEs
   place: Seoul, KR
   topic: cps

@@ -8,11 +8,13 @@
   org: Aalborg University in CPH
   org_url: https://www.en.aau.dk/copenhagen
   country: DK
-  outputs: 2 articles on the use of generative AI to automate ITPs, 2 proof artefacts
+  outputs: 4 articles (CICM 2026, AIPV 2026, SEFM 2026, CPP 2027), 1 preprint, 3 proof artefacts
   achievements:
     - Co-organized the AI, Proof and Verification workshop co-located with FM2026
     - Co-taught a course on Models and Tools for Cyber-Physical Systems (CPSs)
+    - Taught the course Industrial Test and Verification (autumn 2026)
     - Carried out 3 project supervisions on implementing compilers
+    - Supervising 3 first-semester project groups on small C programs
   see:
     - { label: Automation research, url: /research/#topic-automation }
     - { label: Teaching, url: /teaching/ }

@@ -1,0 +1,28 @@
+{{- /*
+  Continuous photo strip, at the bottom of Teaching.
+  Shows every image in assets/carousel/photos/, edge to edge at the same height (no cropping),
+  gliding slowly and looping seamlessly. Hovering pauses it; with "reduce motion" it does not
+  move and can be scrolled by hand instead.
+  Add or delete files there to change it; no other edits are needed.
+  Alt text = file name without the leading year, with dashes as spaces.
+*/ -}}
+{{- with resources.Match "carousel/photos/*" }}
+{{- $imgs := slice }}
+{{- range . }}{{ if eq .MediaType.MainType "image" }}
+  {{- $name := path.BaseName .Name }}
+  {{- $alt := replaceRE `^\d{4}-` "" $name | replaceRE `[-_]+` " " | strings.FirstUpper }}
+  {{- $imgs = $imgs | append (dict "img" (.Process "resize x480 webp q80") "alt" $alt) }}
+{{- end }}{{ end }}
+<section class="photo-strip" aria-label="Photos">
+  <div class="photo-strip-track" style="--strip-duration: {{ mul (len $imgs) 8 }}s">
+    {{- /* The list is drawn twice so that the loop has no visible seam. */}}
+    {{- range $copy := slice 0 1 }}
+    <div class="photo-strip-set"{{ if eq $copy 1 }} aria-hidden="true"{{ end }}>
+      {{- range $imgs }}
+      <img src="{{ .img.RelPermalink }}" width="{{ .img.Width }}" height="{{ .img.Height }}" alt="{{ if eq $copy 0 }}{{ .alt }}{{ end }}" decoding="async">
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

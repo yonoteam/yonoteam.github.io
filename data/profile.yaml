@@ -1,5 +1,7 @@
 # Who you are: used by the About page header, the social icons and the PDF CV.
 name: Jonathan Julián Huerta y Munive
+given_names: Jonathan Julián     # PDF CV header
+family_names: Huerta y Munive     # PDF CV header
 position: Assistant Professor
 department: Department of Computer Science
 institution: Aalborg University
@@ -12,10 +14,10 @@ photo: images/yo_2022.jpg
 # Social/profile links, in the order shown (top right of the About page).
 # `icon` names an SVG in layouts/_partials/icons/.
 links:
-  - { label: GitHub,         icon: github,        url: "https://github.com/yonoteam",                                        handle: yonoteam }
-  - { label: dblp,           icon: dblp,          url: "https://dblp.org/pid/228/4496.html",                                 handle: "228/4496" }
-  - { label: Google Scholar, icon: googlescholar, url: "https://scholar.google.com/citations?user=Z_4vYDAAAAAJ",              handle: Z_4vYDAAAAAJ }
-  - { label: ORCID,          icon: orcid,         url: "https://orcid.org/0000-0003-3279-3685",                              handle: 0000-0003-3279-3685 }
+  - { label: GitHub,         icon: github,        url: "https://github.com/yonoteam",                                        handle: yonoteam, cv_header: true }
+  - { label: dblp,           icon: dblp,          url: "https://dblp.org/pid/228/4496.html",                                 handle: "228/4496", cv_header: true }
+  - { label: Google Scholar, icon: googlescholar, url: "https://scholar.google.com/citations?user=Z_4vYDAAAAAJ",              handle: Z_4vYDAAAAAJ, cv_header: true }
+  - { label: ORCID,          icon: orcid,         url: "https://orcid.org/0000-0003-3279-3685",                              handle: 0000-0003-3279-3685, cv_header: true }
   - { label: Twitter,        icon: x,             url: "https://twitter.com/jjHuertayMunive",                                handle: "@jjHuertayMunive" }
   - { label: LinkedIn,       icon: linkedin,      url: "https://www.linkedin.com/in/jonathanjulianhuerta/",                  handle: jonathanjulianhuerta }
   - { label: ResearchGate,   icon: researchgate,  url: "https://www.researchgate.net/profile/Jonathan-Huerta-Y-Munive",      handle: Jonathan-Huerta-Y-Munive }

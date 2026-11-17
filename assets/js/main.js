@@ -102,3 +102,72 @@
   showView(view);
   scrollToHash();
 })();
+
+// Research carousel: rotates every 5 s and loops endlessly in both directions. The slides
+// are copied once before and once after the real set; when a scroll ends inside a copy, the
+// track jumps (without animation) by one set to the identical position in the real set.
+// Pauses on hover/focus, when the tab is hidden, or when the visitor presses pause;
+// no auto-rotation with "reduce motion".
+(function () {
+  "use strict";
+  var c = document.querySelector(".carousel");
+  if (!c) return;
+  var track = c.querySelector(".carousel-track");
+  var pauseBtn = c.querySelector(".carousel-pause");
+  var real = Array.prototype.slice.call(track.querySelectorAll(".carousel-slide"));
+  if (!real.length) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var userPaused = reduce, hovering = false;
+
+  function makeCopy(slide) {
+    var copy = slide.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.setAttribute("inert", "");
+    copy.classList.add("carousel-copy");
+    return copy;
+  }
+  real.forEach(function (s) { track.appendChild(makeCopy(s)); });
+  for (var i = real.length - 1; i >= 0; i--) track.insertBefore(makeCopy(real[i]), track.firstChild);
+
+  function setWidth() { return track.children[2 * real.length].offsetLeft - track.children[real.length].offsetLeft; }
+  function step() { return track.children[1].offsetLeft - track.children[0].offsetLeft; }
+  function jump(left) {           // instant move, no smooth animation
+    track.style.scrollBehavior = "auto";
+    track.scrollLeft = left;
+    track.style.scrollBehavior = "";
+  }
+  function recentre() {
+    var w = setWidth(), x = track.scrollLeft, startReal = track.children[real.length].offsetLeft - track.children[0].offsetLeft;
+    if (x >= startReal + w - 2) jump(x - w);
+    else if (x < startReal - 2) jump(x + w);
+  }
+  var settle = null;
+  track.addEventListener("scroll", function () {   // fallback for browsers without "scrollend"
+    clearTimeout(settle); settle = setTimeout(recentre, 150);
+  }, { passive: true });
+  track.addEventListener("scrollend", recentre);
+
+  function go(dir) { track.scrollBy({ left: dir * step() }); }
+  function tick() { if (!userPaused && !hovering && !document.hidden) go(1); }
+  function setPaused(p) {
+    userPaused = p;
+    pauseBtn.setAttribute("aria-pressed", String(p));
+    pauseBtn.setAttribute("aria-label", p ? "Play the carousel" : "Pause the carousel");
+    pauseBtn.textContent = p ? "▶" : "❚❚";
+  }
+  c.querySelector(".carousel-next").addEventListener("click", function () { go(1); });
+  c.querySelector(".carousel-prev").addEventListener("click", function () { go(-1); });
+  pauseBtn.addEventListener("click", function () { setPaused(!userPaused); });
+  c.addEventListener("mouseenter", function () { hovering = true; });
+  c.addEventListener("mouseleave", function () { hovering = false; });
+  c.addEventListener("focusin", function () { hovering = true; });
+  c.addEventListener("focusout", function () { hovering = false; });
+  track.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+  });
+  function start() { jump(track.children[real.length].offsetLeft - track.children[0].offsetLeft); }
+  if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+  setPaused(userPaused);
+  setInterval(tick, 5000);
+})();

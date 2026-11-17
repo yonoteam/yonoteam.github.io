@@ -1,0 +1,10 @@
+{{- /* One publication in the PDF CV, original style: Authors. Title. Venue, Location. URL (slides, preprint)
+       Param: dict "p" (entry) "site" (website root without trailing slash). */ -}}
+{{- $site := .site -}}
+{{- with .p -}}
+{{- $url := or .doi .link .preprint -}}
+{{- $extra := slice -}}
+{{- with .slides }}{{ $extra = $extra | append (printf "[slides](%s%s)" $site .) }}{{ end -}}
+{{- if and .preprint (ne .preprint $url) }}{{ $extra = $extra | append (printf "[preprint](%s%s)" (cond (hasPrefix .preprint "/") $site "") .preprint) }}{{ end -}}
+  \item {{ partial "tex.txt" (delimit .authors ", ") }}. \emph{ {{- partial "tex.txt" .title -}} }. {{ partial "tex.txt" .venue }}{{ with .location }}, {{ partial "tex.txt" . }}{{ end }}.{{ with $url }} {{ partial "tex.txt" (printf "[%s](%s)" (cond (hasPrefix . "/") (printf "%s%s" $site .) .) (cond (hasPrefix . "/") (printf "%s%s" $site .) .)) }}{{ end }}{{ with $extra }} ({{ partial "tex.txt" (delimit . ", ") }}){{ end }}
+{{ end -}}

@@ -6,6 +6,9 @@
   org: University of Sheffield
   org_url: https://www.sheffield.ac.uk/dcs
   country: UK
+  cv_details:   # PDF CV only
+    - label: MSc projects
+      text: "iOS app | OpenGL animations | MATLAB agent-based model | Python ML models"
   details:
     - label: PhD thesis topic
       text: "Algebraic Verification of Hybrid Systems in Isabelle/HOL ([link](https://etheses.whiterose.ac.uk/28886/))"

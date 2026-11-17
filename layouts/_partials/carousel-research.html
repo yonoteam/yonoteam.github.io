@@ -1,0 +1,29 @@
+{{- /*
+  Rotating carousel of research images, at the bottom of Research.
+  Shows every image in assets/carousel/research/, in file-name order.
+  Add or delete files there to change it; no other edits are needed.
+  Caption = file name without the leading year, with dashes as spaces:
+    "2021-water-tank-controller.png" → "Water tank controller (2021)".
+*/ -}}
+{{- $list := slice }}{{ range resources.Match "carousel/research/*" }}{{ if eq .MediaType.MainType "image" }}{{ $list = $list | append . }}{{ end }}{{ end }}
+{{- with $list }}
+<section class="carousel" aria-roledescription="carousel" aria-label="Images from my research">
+  <div class="carousel-track" tabindex="0">
+    {{- range $k, $r := . }}
+    {{- $name := path.BaseName $r.Name }}
+    {{- $year := "" }}{{ with findRESubmatch `^(\d{4})-` $name 1 }}{{ $year = index (index . 0) 1 }}{{ end }}
+    {{- $caption := replaceRE `^\d{4}-` "" $name | replaceRE `[-_]+` " " | strings.FirstUpper }}
+    {{- $img := $r.Process "fit 1200x800 webp q80" }}
+    <figure class="carousel-slide" aria-roledescription="slide" aria-label="{{ add $k 1 }} of {{ len $list }}">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $caption }}" loading="lazy" decoding="async">
+      <figcaption>{{ $caption }}{{ with $year }} ({{ . }}){{ end }}</figcaption>
+    </figure>
+    {{- end }}
+  </div>
+  <div class="carousel-controls">
+    <button type="button" class="carousel-prev" aria-label="Previous image">‹</button>
+    <button type="button" class="carousel-pause" aria-label="Pause the carousel" aria-pressed="false">❚❚</button>
+    <button type="button" class="carousel-next" aria-label="Next image">›</button>
+  </div>
+</section>
+{{- end }}
