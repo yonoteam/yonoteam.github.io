@@ -176,6 +176,14 @@
 - type: preprint
   year: 2026
   topic: automation
+  authors: [Jonathan Julián Huerta y Munive]
+  title: "Agent Interfaces for Isabelle/HOL: Report on Experiments Developed, July–November 2026"
+  venue: Technical report, 2026
+  preprint: /files/preprints/2026-agent-interfaces-isabelle-report.pdf
+
+- type: preprint
+  year: 2026
+  topic: automation
   authors: [Dustin Bryant, Jonathan Julián Huerta y Munive, Cezary Kaliszyk, Josef Urban]
   title: Munkres' General Topology Autoformalized in Isabelle/HOL
   venue: arXiv 2026
